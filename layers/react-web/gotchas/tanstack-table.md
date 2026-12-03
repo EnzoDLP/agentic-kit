@@ -38,3 +38,17 @@
   table with no pagination, but leaves the extra row-model rebuilds.
 - Regression test in a browser story under `StrictMode`: count commits with a React `Profiler`,
   click a sort, wait, check the count stops growing.
+
+## A flexible column stays narrow, with blanks between the fixed ones
+
+- **Every header gets a width when the table reads `column.columnDef.size` (or `getSize()`)**
+  (TanStack Table 8.21): the default sizing (`size: 150`, `minSize: 20`, `maxSize:
+  Number.MAX_SAFE_INTEGER`) is merged into each `columnDef`, so `if (columnDef.size)` is always
+  true. Every column is fixed at 150px, and with `table-layout: fixed` (MUI Joy `Table`, 5.0 beta)
+  the leftover width is spread in proportion: the column meant to take the room stays narrow while
+  blanks open between the short ones.
+- Declare a fixed width somewhere TanStack does not fill: augment `ColumnMeta` with
+  `width?: number` (`declare module '@tanstack/react-table'`), set the header's `width` only from
+  `columnDef.meta?.width`, and leave the flexible column without one.
+- Regression test in a browser story: measure the headers' `getBoundingClientRect().width` and
+  check the flexible column is wider than the fixed ones.
