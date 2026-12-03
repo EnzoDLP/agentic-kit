@@ -34,6 +34,10 @@
   following the link", register `window.addEventListener('click', e => { prevented =
   e.defaultPrevented; e.preventDefault() }, { once: true })` before the click (it runs after
   React's handler), then assert `prevented`.
+- A held modifier key (`userEvent.keyboard('{Control>}')`, then `userEvent.click`) is **not** down
+  during the click when each call goes through the default `userEvent`: every call opens its own
+  session. Use one session, `const user = userEvent.setup()`, for the keydown, the click and the
+  keyup; otherwise a "Ctrl-click keeps the browser's behavior" test fails on correct code.
 - `getByRole` / `queryByRole` skip elements hidden with `display: none`; to assert that something
   is hidden, query it with `{ hidden: true }` and expect `not.toBeVisible()`.
 - A Recharts tooltip does not open on `userEvent.hover` over a bar: Recharts reads the pointer

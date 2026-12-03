@@ -52,3 +52,13 @@
   `columnDef.meta?.width`, and leave the flexible column without one.
 - Regression test in a browser story: measure the headers' `getBoundingClientRect().width` and
   check the flexible column is wider than the fixed ones.
+
+## A fixed-width column shrinks anyway with `table-layout: auto`
+
+- In a `width: 100%` table with `table-layout: auto` (set on MUI Joy's `Table` so headers are not
+  clipped), a `width` on a `th` is only a preference: when the columns' widths add up to more than
+  the container, Chrome shrinks them to fit instead of overflowing, and the scroll box never
+  scrolls. `min-width` on a table cell is ignored.
+- Give the header's **content** a minimum width equal to the column's, less the cell's padding:
+  `minWidth: calc(<width>px - 2 * var(--TableCell-paddingX, 0px))` on a box inside the `th`
+  (MUI Joy 5.0 beta, Chromium). Without the padding term the column comes out 2 × padding wider.
