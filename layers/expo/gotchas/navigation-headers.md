@@ -35,6 +35,13 @@
   the scroll view; an absolute footer follows the keyboard through its `bottom`, not a padding on
   a wrapper. Check every shared layout component a large-title screen renders. With a `ScrollView`, there is no native `onEndReached`: call it from
   `onScroll` (threshold, once per content height).
+- A large-title page pushed from a page of the same stack that has none opens collapsed (title
+  in the bar, expanded only after a pull; iOS 26.5, verified). Give the previous page
+  `headerLargeTitle: true` with an empty title and pull its content up by 52 pt (negative
+  `marginTop`). From a page scrolled down, the pushed page still opens collapsed (UIKit).
+- Push across stacks (a root-stack page from a nested stack's page): the two native headers do
+  not animate as one, the back button jumps on the back swipe. Put the page in the stack of the
+  page that opens it.
 - iOS 26 scroll edge effect: `react-native-screens` finds the `ScrollView` through the **first**
   descendant (`findScrollViewInFirstDescendantChainFrom`); a gradient as first child makes
   `scrollEdgeEffects` ineffective. Technique with no effect at rest: `contentInset.top` = header
