@@ -29,7 +29,9 @@
   52 pt to the header and the tab bar 49 pt above the bottom inset (measured on iOS 26.5), which JS
   does not receive: subtract them from the content's `minHeight`.
 - Frozen large title: the scroll view was not on the chain of first children (`FlashList` breaks
-  it, its root wraps the list). With a `ScrollView`, there is no native `onEndReached`: call it from
+  it, its root wraps the list). A shared layout that wraps the `ScrollView` in a `View` (to set a
+  background or hold a fixed bottom button) freezes it too: return a fragment, `ScrollView` first,
+  the bottom bar after it. With a `ScrollView`, there is no native `onEndReached`: call it from
   `onScroll` (threshold, once per content height).
 - iOS 26 scroll edge effect: `react-native-screens` finds the `ScrollView` through the **first**
   descendant (`findScrollViewInFirstDescendantChainFrom`); a gradient as first child makes
