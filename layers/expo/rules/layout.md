@@ -25,6 +25,10 @@ flexGrow: 1 }}` with `ScrollView`, `FlatList`, `FlashList`.
 - Space below the last item: the project's bottom padding hook (safe area), never a hardcoded
   number. A `paddingBottom` added on top of a state already at the visible height = scrollable
   void: only when a real list is rendered.
+- **Native large title**: the `ScrollView` (not a `FlashList`) is the first child at every level
+  under the screen: no gradient, background or wrapper ahead of it, a fixed bottom bar after it.
+  Otherwise the title stays frozen when the content scrolls. Check it by scrolling on the
+  simulator every time a screen moves to a native header.
 - Android: `contentInsetAdjustmentBehavior` is iOS only → add the header inset explicitly.
 - A SwiftUI `Host` with `flex: 1` inside a `ScrollView` measures against its whole height (under
   the header): give it an explicit computed height.
