@@ -42,6 +42,12 @@
   (`useState(() => Math.random() / 100)`) to the inset.
 - `FlashListProps extends ScrollViewProps` (`contentInsetAdjustmentBehavior` passes through); no
   native `gap` on a `FlashList` grid: gutter through inner cell padding.
+- A large-title screen pushed from a screen without a large title opens collapsed (title small
+  in the bar until pulled down): give the parent a large title too (an empty one takes no space).
+  Opening collapsed after the parent was scrolled is normal iOS behavior.
+- A screen of the root stack pushed over a nested stack: two native headers, iOS does not animate
+  them together, the back button jumps during the swipe back. Declare the screen in the same
+  stack as the one it is pushed from.
 
 ## Form sheets
 
