@@ -97,3 +97,10 @@
 - A splash that waited for the RevenueCat entitlement **and** AppsFlyer / the offerings stayed up
   too long: wait only for what the screen shows.
 - Checking a startup frame by frame: skill `expo-startup-check`.
+
+## Form sheets
+
+- iOS 26, `presentation: 'formSheet'` with `sheetAllowedDetents: 'fitToContents'`: the sheet floats
+  and already leaves about 30 pt under the measured content (verified). A `paddingBottom` of
+  `insets.bottom` on top of it leaves a blank band under the last button: no bottom inset from
+  iOS 26 (`isLiquidGlassAvailable()`), keep it below.
