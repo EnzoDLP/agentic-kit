@@ -43,6 +43,12 @@
 - `FlashListProps extends ScrollViewProps` (`contentInsetAdjustmentBehavior` passes through); no
   native `gap` on a `FlashList` grid: gutter through inner cell padding.
 
+## Form sheets
+
+- iOS 26 floats a form sheet and already keeps its own margin below the content (about 30 pt):
+  adding the bottom safe-area inset on top of it leaves an empty band. Add the inset only below
+  iOS 26.
+
 ## Search
 
 - `Stack.SearchBar`: search in the iOS 26 tab bar = a `role="search"` trigger in `NativeTabs` + a
