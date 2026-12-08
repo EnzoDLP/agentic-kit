@@ -54,6 +54,8 @@
 - iOS 26 floats a form sheet and already keeps its own margin below the content (about 30 pt):
   adding the bottom safe-area inset on top of it leaves an empty band. Add the inset only below
   iOS 26.
+- Never set `sheetCornerRadius` on iOS 26: the system draws corners concentric with the screen;
+  a fixed radius breaks them and the sheet overflows the screen edge on the simulator.
 
 ## Search
 
