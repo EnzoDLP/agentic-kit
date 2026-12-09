@@ -111,3 +111,5 @@
   and already leaves about 30 pt under the measured content (verified). A `paddingBottom` of
   `insets.bottom` on top of it leaves a blank band under the last button: no bottom inset from
   iOS 26 (`isLiquidGlassAvailable()`), keep it below.
+- Never set `sheetCornerRadius` on iOS 26: the system draws corners concentric with the screen; a
+  fixed radius breaks them and the sheet overflows the screen edge on the simulator.
