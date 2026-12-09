@@ -11,6 +11,8 @@ Changes that affect a project using the kit, latest on top.
   to-fix findings and asks only about decisions; the user then tests and says when to commit.
   Spec reviews are offered only for large or risky changes.
 - ADRs are proposed only when a decision outlives the feature; `design.md` holds the rest.
+- The build ends with a short plan of what to test by hand; manual testing is no longer written into
+  `docs/ROADMAP.md` or `tasks.md`.
 
 - First version, added to a project as a git submodule at `.claude/agentic-kit` and linked into
   `.claude/` by `scripts/link.py` (shared, or local with `--local`).

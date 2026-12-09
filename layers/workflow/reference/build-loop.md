@@ -56,8 +56,9 @@ Once, after the last unit, the set is done when:
 - The diff holds only what the units called for; anything else is taken out or reported.
 - With OpenSpec, the completed tasks are checked off in the change's `tasks.md`.
 - One line per item in `docs/ROADMAP.md` for what you ran into and left: debt (code that
-   does not yet follow a rule) and follow-ups beyond the scope. A pitfall you confirmed on the way
-   goes to `workflow-gotcha`.
+   does not yet follow a rule) and follow-ups beyond the scope. Manual testing is never a roadmap
+   item: the user tests every change, from the plan below. A pitfall you confirmed on the way goes
+   to `workflow-gotcha`.
 - The evidence block is reported.
 
 ## When the repository disagrees with the spec
@@ -76,6 +77,10 @@ It goes in the session or the pull request, never into a spec. In this order:
 - **Checks**: the output of lint, typecheck and build.
 - **Left open**: scenarios without a test and the reason, proposed scenarios, non-goals the work
   ran into, discrepancies with the spec.
+- **To test by hand**: a short checklist, last, so the user does not have to work out what changed.
+  One line per check: where to go (screen, route, command), what to do, what should happen. Cover
+  what the automated tests cannot see (rendering, navigation, native behavior, the empty and error
+  states) and what the change could have broken nearby; skip what a test already proves.
 
 Writing "tests pass" with no command and no output proves nothing.
 
