@@ -17,23 +17,22 @@ its decisions, and wins where it states a deliberate departure from a rule here.
   `workflow-decide`.
 - A scope already settled (an open OpenSpec change, a ticket, a bug with a known cause) →
   `workflow-build`.
-- When proposing a commit, propose `workflow-review` in the same question: the user answers yes or
-  no each time. On a yes, the review runs before the commit, and its corrections are applied only
-  once the user has picked them.
+- A finished build that is more than trivial → `workflow-review`, run without asking: it applies
+  what must change and asks only about decisions. The user then tests and says when to commit.
 - A pitfall verified in this session → `workflow-gotcha`, without waiting.
-- Two blind attempts failed → `workflow-lab`.
+- Attempts at a visual or behavioral problem are not converging → `workflow-lab`: variants side
+  by side cost less than another blind attempt.
 
 ## Before writing code
 
-- **Reuse the existing pattern**: find the closest equivalent already built and reuse its
-  components, constants and structure. A pattern present **three** times is extracted.
+- Reuse the closest equivalent already built (its components, constants and structure) rather
+  than writing a parallel one, and match the surrounding code's structure, naming, comment density
+  and idiom.
 - **Before retrying an approach**, read the project's `docs/GOTCHAS.md` and the pitfalls of the
   linked layers (`.claude/agentic-kit/layers/<layer>/gotchas/`, one file per topic).
-- **After two blind attempts that failed, stop**: build a disposable lab (`workflow-lab`).
 - Before changing or deleting something reused: find **every** usage, check each, remove dead
   imports. A rename updates every usage in the same change.
-- **300 lines per file at most**; beyond that, split.
-- A comment says only the _why_ the code cannot say. No commented-out code left in place.
+- No commented-out code left in place.
 
 ## Never without the user's explicit request
 

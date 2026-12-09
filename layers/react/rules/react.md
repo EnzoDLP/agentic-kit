@@ -23,7 +23,6 @@
 - Components: `export default function ComponentName(props: Props)`, typed props. A component
   **renders** (props in, events out), with no data fetching or business logic; a container (or a
   page) orchestrates.
-- Principle: small single-responsibility pieces, composed; readability before cleverness.
 - Network errors: messages the user can read, never the raw error.
 
 ## Loading, error, empty

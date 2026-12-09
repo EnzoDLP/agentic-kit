@@ -1,6 +1,6 @@
 ---
 name: workflow-review
-description: Have a fresh agent that did not write a change review it before a commit — against the repository's conventions and the kit's loaded rules, the OpenSpec change it implements, and the installed versions of the libraries it uses — with findings graded blocking / to fix / detail, then apply only the ones the user picks, through the build loop. Given a path under openspec/changes/, it reviews the spec instead, as a business analyst then as a tech lead. Use before committing, before a spec's go-ahead, or when the user invokes /workflow-review [target].
+description: Have a fresh agent that did not write a change review it before a commit — against the repository's conventions and the kit's loaded rules, the OpenSpec change it implements, and the installed versions of the libraries it uses — with findings graded blocking / to fix / detail, then apply the blocking and to-fix ones through the build loop and ask the user only about the ones that need a decision. Given a path under openspec/changes/, it reviews the spec instead, as a business analyst then as a tech lead. Runs on its own at the end of workflow-build and workflow-feature; also before a spec's go-ahead, or when the user invokes /workflow-review [target].
 ---
 
 # Review
@@ -40,24 +40,26 @@ Pass the findings on exactly as they come back: their numbers, their grades, the
 still marked. Do not remove, regrade or tone down any of them. If you disagree, write it next to
 the finding.
 
-## Once the user has the report
+## Applying the findings
 
-Touch nothing until the user replies. Then:
+The user wants a finished change to test, not a list to sort, so apply without waiting:
 
-- **Apply each finding they pick through the build loop**
-  (`.claude/agentic-kit/layers/workflow/reference/build-loop.md`, opened at this point and not
-  earlier). A finding is one unit, as a scenario would be. A fix that changes behavior comes with
-  a test; a fix that changes none says so. The loop's closing steps run once, after all of them.
-- **Change only what was picked.** Anything else you notice belongs to the next review, not to
-  this diff.
-- **A substantive finding the user turns down** is written into the Known gaps of the open
-  change's `design.md`, with the condition under which it should come back, so the next review
-  does not raise it again. A rejected detail is written nowhere. With no open change, write
-  nothing and tell the user.
+- **Blocking and to-fix findings**, unless marked as needing a decision: apply each through the
+  build loop (`.claude/agentic-kit/layers/workflow/reference/build-loop.md`). A finding is one
+  unit, as a scenario would be. A fix that changes behavior comes with a test; a fix that changes
+  none says so. The loop's closing checks run once, after all of them. An **unverified** finding
+  is checked against the installed library first, and applied only if it holds.
+- **Findings that need a decision** (a product behavior, a scope or a trade-off the spec left
+  open): change nothing; ask the user, all of them in one question.
+- **Details**: list them, apply none. They belong to the next change if the user wants them.
+- Change nothing that no finding named.
+- A blocking or to-fix finding you judge wrong after checking: do not apply it; say why next to it.
+  If it is substantive and an open change exists, write it into the Known gaps of its `design.md`,
+  with the condition under which it should come back, so the next review does not raise it again.
 
-Then report the evidence block from the loop, which findings were turned down and where they were
-recorded, and the unverified findings once more, still marked unverified. This skill never
-commits.
+Then report, in this order: what was applied (with the evidence block from the loop), what was not
+and why, the questions that need a decision, and the details. This skill never commits: the user
+tests the result and says when to commit.
 
 ## A spec as the target
 

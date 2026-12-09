@@ -1,13 +1,13 @@
 # The build loop
 
 Three skills follow this file: `workflow-build`; `workflow-feature`, after its spec is approved;
-and `workflow-review`, after the user has picked the corrections to apply.
+and `workflow-review`, for the findings it applies.
 
 ## What the loop works from
 
 Work from a written source, never from a summary kept in the conversation. The source is one of:
 
-- **an OpenSpec change** on disk. Read it again from disk each time you need it. Each scenario in
+- **an OpenSpec change** on disk, which stays the source of truth over any summary. Each scenario in
   its delta specs is one unit, taken in the order `tasks.md` gives. Name a scenario by its
   requirement and its own name. The out-of-scope part of `proposal.md` lists the non-goals.
 - **a review finding the user selected.** Each one is a unit.
@@ -23,26 +23,20 @@ Take the test, lint, typecheck and build commands from the repository. Look in `
 No test suite at all: say it, then verify another way and run it: the build, a lint pass, or a
 manual check that you call a manual check.
 
-## One unit, five steps
+## One unit
 
-1. **Predict the red.** Before any code, one line: the scenario, the assertion that will fail, and
-   the reason it will.
-2. **Write the test.** Start with the result the scenario states. Then add the nearby cases that
+1. **Write the test.** Start with the result the scenario states. Then add the nearby cases that
    earn a test: an edge value, an empty or malformed input, a dependency that errors. Add nothing
    that falls in the non-goals, and for a review finding nothing past that finding. The assertion
    reads what a caller gets back — a returned value, printed output, a saved row, a response —
    and never which function was called, how the internals are laid out, or what a mock replied.
    Stub only what lives outside the unit.
-3. **Run it and check the cause of the red.** An import error, a typo or a missing fixture tells
-   nothing about the behavior: repair the test and run it once more.
-4. **Write only the code that failure asks for.** Anything else in the diff is scope no one
-   approved.
-5. **Run it again.** The test must pass because of the code you wrote, not because you loosened
-   the test.
+2. **See it fail for the behavior**, not for an import error, a typo or a missing fixture.
+3. **Write only the code that failure asks for**, until the test passes because of that code, not
+   because the test was loosened. Anything else in the diff is scope no one approved.
 
-Do the steps; do not describe them. A red you predicted is normal and needs no comment. Speak up
-during the loop only when something surprises you: a red with the wrong cause, a repository that
-disagrees with the spec, a command that turns out not to exist.
+Say when something surprises you: a red with the wrong cause, a repository that disagrees with the
+spec, a command that turns out not to exist.
 
 ### Two special cases
 
@@ -56,15 +50,15 @@ disagrees with the spec, a command that turns out not to exist.
 
 ## Closing, once for the whole set
 
-These steps run a single time, after the last unit.
+Once, after the last unit, the set is done when:
 
-6. Run the repository's lint, typecheck and build on the change.
-7. Read the diff. Take out, or report, whatever no unit called for.
-8. With OpenSpec, check off the completed tasks in the change's `tasks.md`.
-9. Write one line per item in `docs/ROADMAP.md` for what you ran into and left: debt (code that
+- The repository's lint, typecheck and build pass on the change.
+- The diff holds only what the units called for; anything else is taken out or reported.
+- With OpenSpec, the completed tasks are checked off in the change's `tasks.md`.
+- One line per item in `docs/ROADMAP.md` for what you ran into and left: debt (code that
    does not yet follow a rule) and follow-ups beyond the scope. A pitfall you confirmed on the way
    goes to `workflow-gotcha`.
-10. Report the evidence block.
+- The evidence block is reported.
 
 ## When the repository disagrees with the spec
 

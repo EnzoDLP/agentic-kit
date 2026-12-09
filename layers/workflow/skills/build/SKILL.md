@@ -5,7 +5,7 @@ description: Implement a scope that is already settled — an open OpenSpec chan
 
 # Build
 
-Read `.claude/agentic-kit/layers/workflow/reference/build-loop.md` and follow it as written.
+Build with the loop in `.claude/agentic-kit/layers/workflow/reference/build-loop.md`.
 
 ## The input
 
@@ -21,8 +21,11 @@ Read `.claude/agentic-kit/layers/workflow/reference/build-loop.md` and follow it
 - Route what the build itself decided
   (`.claude/agentic-kit/layers/workflow/reference/decision-records.md`): into the open change's
   `design.md`, or an ADR through `workflow-decide`.
-- Report the evidence block, then propose the commit with `workflow-review` in the same question.
-  With OpenSpec, once the user says the change is done, archive it in that commit
+- Unless the change is trivial (a rename, a copy fix, a config value), run `workflow-review` on
+  it now, without asking: it applies its blocking and to-fix findings and asks only about
+  decisions.
+- Report the evidence block and the review's outcome, then ask the user to test the result. Commit
+  when they say so; with OpenSpec, once they say the change is done, archive it in that commit
   (`openspec archive <change> --yes`).
 
 This skill commits nothing on its own.

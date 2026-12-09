@@ -73,7 +73,7 @@ and a layer brings the ones it requires). To take it all out: `link.py --remove`
 | `/workflow-feature <description>` | Something to build. Questions first, then an OpenSpec change you approve, then a test-first build, then reconcile and archive |
 | `/workflow-decide` | A decision that produces no code (a stack, a boundary, reversing an ADR): writes an ADR |
 | `/workflow-build` | A scope that is already settled: an open change, a ticket, a bug |
-| `/workflow-review [target]` | Before a commit. A fresh agent reads the change and grades its findings, and you pick which ones to apply. Given `openspec/changes/<change>`, it reviews the spec instead |
+| `/workflow-review [target]` | Runs on its own at the end of a build. A fresh agent reads the change and grades its findings; the blocking and to-fix ones are applied, and you are asked only about decisions. Given `openspec/changes/<change>`, it reviews the spec instead |
 | `/workflow-gotcha` | Records a pitfall you verified, in the project or in the kit |
 | `/workflow-lab` | After two failed attempts: several variants side by side, compared in one pass |
 

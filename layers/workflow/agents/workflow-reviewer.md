@@ -49,11 +49,12 @@ report looks the same as a complete one.
 Each finding takes one line: the place (`file:line`), the problem, the fix.
 
 - **Blocking**: must not be committed as it stands.
-- **To fix**: needs to change; the change can wait for a decision.
+- **To fix**: should change before the commit.
 - **Detail**: deserves its one line and no more.
 
-If a finding needs more than one line, it needs the user's judgment before any fix: grade it for
-that and keep it to one line instead of explaining at length. Number the findings in one sequence
+Mark a finding **decision** when its fix is a choice the user has to make (a product behavior, a
+scope, a trade-off) rather than a correction: it is not applied without them. If a finding needs
+more than one line, it is a decision: keep it to one line instead of explaining at length. Number the findings in one sequence
 across all three grades, so the user can pick them by number. A grade with no finding says
 "none". Never add findings to fill a grade.
 
