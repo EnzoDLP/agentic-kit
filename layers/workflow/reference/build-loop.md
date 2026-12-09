@@ -77,10 +77,11 @@ It goes in the session or the pull request, never into a spec. In this order:
 - **Checks**: the output of lint, typecheck and build.
 - **Left open**: scenarios without a test and the reason, proposed scenarios, non-goals the work
   ran into, discrepancies with the spec.
-- **To test by hand**: a short checklist, last, so the user does not have to work out what changed.
-  One line per check: where to go (screen, route, command), what to do, what should happen. Cover
-  what the automated tests cannot see (rendering, navigation, native behavior, the empty and error
-  states) and what the change could have broken nearby; skip what a test already proves.
+- **To test by hand**: last, the steps to walk through the whole feature in order, so the user can
+  try what was built without working out what changed, tested automatically or not. One short line
+  per step: where to go (screen, route, command), what to do, what should happen. Mark as
+  **important** the steps no automated test covers (rendering, navigation, native behavior, the
+  empty and error states, what the change could have broken nearby).
 
 Writing "tests pass" with no command and no output proves nothing.
 
