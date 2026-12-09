@@ -51,3 +51,6 @@
   (`Toastify__bounce-enter`), so the visibility check sometimes runs before it is visible, more
   often when a modal opens at the same time. Assert a toast with `toBeInTheDocument()`
   (react-toastify 11.1, Storybook 10.6).
+- A **react-toastify** toast found by its text can still be in its entering animation:
+  `toBeVisible()` then fails, intermittently and mostly under load (the full run). Assert
+  `toBeInTheDocument()` on the toast's text instead.
