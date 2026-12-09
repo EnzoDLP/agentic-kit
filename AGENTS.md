@@ -16,6 +16,7 @@ layers/<layer>/
   permissions.json            guards: ask / deny permission rules merged by link.py
   requires                    layers this one needs, one per line
 scripts/link.py               links layers into a project (run from the project)
+scripts/status.py             lists projects holding the kit and how far behind they are
 scripts/check.sh              maintainer check: names, references, sizes, sensitive content
 ```
 

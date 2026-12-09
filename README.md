@@ -62,6 +62,11 @@ Without arguments, `link.py` keeps the layers already linked and refreshes their
 skill gets its link). Review the kit's `CHANGELOG.md`, then commit. In the local mode:
 `git -C .claude/agentic-kit pull`, then the same `link.py`: the mode is remembered.
 
+To see which of your projects are behind, pull your own checkout of the kit, then run
+`python3 <kit checkout>/scripts/status.py [<projects folder>]`. It lists every project holding the
+kit (up to three levels down), its mode and layers, and how many commits it is behind. It changes
+nothing.
+
 To change the selection, pass the layers: `link.py expo supabase` (`workflow` is always there,
 and a layer brings the ones it requires). To take it all out: `link.py --remove`.
 

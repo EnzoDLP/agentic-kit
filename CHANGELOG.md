@@ -4,6 +4,9 @@ Changes that affect a project using the kit, latest on top.
 
 ## Unreleased — 0.1.0
 
+- `scripts/status.py`: lists the projects under a folder that hold the kit, with their mode, layers
+  and how many commits they are behind this checkout.
+
 - Process guidance lightened for current models: the build loop states completion criteria instead
   of a scripted sequence; fixed rules (file length, extraction count, comment rule, two attempts →
   lab) give way to matching the surrounding code.
