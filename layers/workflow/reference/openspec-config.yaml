@@ -15,3 +15,4 @@ rules:
     - When the change handles personal, health or payment data, include a "Regulated data" section with five fields — Date, Trigger, Consulted, Decision, Reference. The answer is given by the organisation's data-protection or compliance team, not by you; while nobody has answered, write that it is unanswered.
   tasks:
     - Sequence the tasks so that the test for each scenario comes before the code that makes it pass.
+    - Add no task for testing by hand; the user does it after the build, from the plan the build reports.

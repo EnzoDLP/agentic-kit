@@ -32,19 +32,6 @@ hooks/
         useXxx.test.ts
 ```
 
-## Query keys
-
-```typescript
-// queries/user/constants.ts
-export const USER_QUERY_KEYS = {
-  currentUser: { all: ['user'] },
-  byId: {
-    all: ['userById'],
-    detail: ({ userId }: { userId: string }) => [...USER_QUERY_KEYS.byId.all, userId]
-  }
-}
-```
-
 ## Query options
 
 ```typescript

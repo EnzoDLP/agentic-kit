@@ -1,6 +1,6 @@
 ---
 name: workflow-lab
-description: After two blind attempts at the same problem have failed (a layout, an animation, a native behavior, a flaky config), stop iterating in place and build a disposable lab with several variants side by side that the user compares in one pass; then port the chosen one and delete the lab. Use when a second attempt has failed, or when the user asks to "compare options", "try variants" or invokes /workflow-lab.
+description: When attempts at the same problem are not converging (a layout, an animation, a native behavior, a flaky config), stop iterating in place and build a disposable lab with several variants side by side that the user compares in one pass; then port the chosen one and delete the lab. Use when attempts are not converging, or when the user asks to "compare options", "try variants" or invokes /workflow-lab.
 ---
 
 # Lab
