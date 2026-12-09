@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Show which projects hold an up-to-date copy of the kit.
 
-Run from anywhere, with the projects' parent folder (default: the folder that holds the kit's own
-checkout's parent, e.g. ~/Desktop/Projets when the kit is at ~/Desktop/Projets/Perso/agentic-kit):
+Run from anywhere, with the folders that hold the projects (default: the parent of the folder that
+holds this checkout, so a kit at <projects>/<group>/agentic-kit scans <projects>):
     python3 <kit checkout>/scripts/status.py [<folder>...]
 
 The reference is this checkout's HEAD, so pull it first. Each project found with a
